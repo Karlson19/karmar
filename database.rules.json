@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "smartcurtain": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "sensors": {
+        "temperature": { ".validate": "newData.isNumber()" },
+        "humidity": { ".validate": "newData.isNumber()" },
+        "lux": { ".validate": "newData.isNumber()" },
+        "lastUpdated": { ".validate": "newData.isNumber()" }
+      },
+      "position": {
+        "current": { ".validate": "newData.isNumber()" },
+        "steps": { ".validate": "newData.isNumber()" },
+        "state": { ".validate": "newData.isString()" }
+      },
+      "control": {
+        "command": { ".validate": "newData.isString()" },
+        "targetPosition": { ".validate": "newData.isNumber()" },
+        "source": { ".validate": "newData.isString()" },
+        "timestamp": { ".validate": "newData.isNumber()" }
+      },
+      "settings": {
+        "mode": { ".validate": "newData.isString()" },
+        "automationEnabled": { ".validate": "newData.isBoolean()" },
+        "luxThreshold": { ".validate": "newData.isNumber()" },
+        "tempThreshold": { ".validate": "newData.isNumber()" }
+      },
+      "schedule": {
+        "$autoId": {
+          "openTime": { ".validate": "newData.isString()" },
+          "closeTime": { ".validate": "newData.isString()" },
+          "enabled": { ".validate": "newData.isBoolean()" }
+        }
+      },
+      "device": {
+        "online": { ".validate": "newData.isBoolean()" },
+        "lastSeen": { ".validate": "newData.isNumber()" },
+        "wifiStrength": { ".validate": "newData.isNumber()" },
+        "firmwareVersion": { ".validate": "newData.isString()" }
+      }
+    }
+  }
+}
