@@ -1,0 +1,6 @@
+# Declares the tags used in this suite so `flutter test` does not warn about
+# unrecognised ones. `live` marks tests that call real third-party APIs; CI
+# excludes them so the build never depends on someone else's uptime.
+tags:
+  live:
+    skip: false
